@@ -1,16 +1,10 @@
 import java.util.ArrayList;
 
 /*
-STORE CART OBJECT
-
-STORE CART FEATURES
+ONLY ONE FEAUTRE LEFT
 
 
-ADD/REMOVE ITEM FROM CART
-
-ADD CERTAIN AMOUNT OF ITEM TO CART
-
-REMOVE ITEM FROM CART
+MULTI BUY DISCOUNT AND STUDENT/EMPLOYEE DISCOUNT
 
 
 
@@ -22,12 +16,37 @@ public class StoreCart {
 	//List of Items in Cart
 	private static ArrayList<CartItem> StoreCart = new ArrayList<CartItem>(); 
 	private static ArrayList<CatalogItem> ItemList = new ArrayList<CatalogItem>();
+	
+	//Student Discount Validity
+	
+	//Staff Discount Validity
+	private static Boolean studentDiscountValid = false;
+	private static Boolean staffDiscountValid = false;
+	
 
 	
 	//Checkout
 	/*Removes Items from stock, checks input amount, if valid, add to transaction list*/
 	
 	//------------SETTERS METHODS
+	
+	//Accepts student ID for applying student discount
+	public static void setStudentDiscount(String ID) 
+	{
+		if (ID.indexOf('e') == 0 && ID.length() == 8) 
+		{
+			studentDiscountValid = true;
+		}
+		else
+		{System.out.println("ID: " + ID + " is invalid");}
+	}
+	
+	public static void setStaffDiscount()
+	{
+		staffDiscountValid = true;
+	}
+	
+	
 	//--->Refresh CatalogItem list (based on CartItem list)
 	private static void refreshItemList() 
 	{
@@ -49,32 +68,50 @@ public class StoreCart {
 	
 	//--->Clear Cart and return receipt (only if receipt is valid)
 	//Cash Payment
-	public static void purchaseClearCart(double payment) 
+	public static Receipt purchaseClearCart(double payment) 
 	{
-		//Save Receipt from Items
-		Receipt temp = getTransaction(payment);
 		
-		if (temp != null && temp.getValid() && !StoreCart.isEmpty())
+		//If the transaction is valid
+		if (getTransaction(payment) != null)
 		{
-			StoreCart.clear();
-			StoreCatalog.addTransaction(temp);
+			//Save the transaction Receipt
+			Receipt temp = getTransaction(payment);
+			
+			//Empty the Cart
+			emptyCart();
+			
+			//Return the receipt
+			return temp;
+		}
+		else
+		{
+			return null;
 		}
 		
 		
 	}
 	
 	//Card
-	public static void purchaseClearCart(String credit) 
+	public static Receipt purchaseClearCart(String credit) 
 	{
-		//Save Receipt from Items
-		Receipt temp = getTransaction(credit);
-		
-		if (temp != null && temp.getValid() && !StoreCart.isEmpty())
+		//If the transaction is valid
+		if (getTransaction(credit) != null)
 		{
-			StoreCart.clear();
-			StoreCatalog.addTransaction(temp);
+			//Save the transaction Receipt
+			Receipt temp = getTransaction(credit);
+			
+			//Empty the Cart
+			emptyCart();
+			
+			//Return the receipt
+			return temp;
+		}
+		else
+		{
+			return null;
 		}
 		
+
 		
 	}
 	
@@ -106,6 +143,18 @@ public class StoreCart {
 			StoreCart.add(set);
 		}
 		
+		refreshItemList();
+		//printCart();
+	}
+	
+	//Add Arraylist of items (for purchasing bundles)
+	public static void addToCart(ArrayList<CartItem> data) 
+	{
+		for (CartItem arg: data)
+		{
+			addToCart(arg);
+		}
+	
 		refreshItemList();
 		//printCart();
 	}
@@ -214,6 +263,13 @@ public class StoreCart {
 		}
 	}
 	
+	
+	
+	private static void setMultiBuyers() 
+	{
+		
+	}
+	
 
 	//------------GETTERS
 	//--->Get Full Cart List
@@ -265,18 +321,22 @@ public class StoreCart {
 		}
 	}
 	
-	//--->Attempt Transaction
+	//--->Attempt Transaction, returns null if transaction is invalid/impossible
 	//If the transaction is invalid, it returns null;
 	public static Receipt getTransaction(double payment) 
 	{
-		Receipt temp = new Receipt(getStoreCart(), payment);
+		//Create new Receipt based on payment
+		Receipt temp = new Receipt(getStoreCart(), payment,studentDiscountValid,staffDiscountValid);
 		
+		
+		//If the Receipt is Valid, return it, else return false
 		if (temp.getValid()) 
 		{
 			return temp;
 		}
 		else
 		{
+			//return invalidated receipt instead of null
 			return null;
 		}
 	}

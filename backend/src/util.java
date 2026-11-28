@@ -1,6 +1,8 @@
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
+
+
 public class util {
 	
 	//----------UNIVERSAL PRINT METHODS
@@ -42,8 +44,12 @@ public class util {
 
 	//Round Decimal down for display
 	public static double priceFormat(double d) {
+
+		int tar = (int) d * 100;
+		double tor = tar / 100;
+
 	    DecimalFormat twoDForm = new DecimalFormat("#.##");
-	    return Double.valueOf(twoDForm.format(d));
+	    return Double.valueOf(twoDForm.format(tor));
 	}
 	
 	public static String priceFormatString(double d) {

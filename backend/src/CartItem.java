@@ -12,6 +12,7 @@ and calculate a final discount from that
 
 
 */
+
 import java.util.ArrayList;
 
 public class CartItem{
@@ -112,7 +113,7 @@ public class CartItem{
 		adjusted_price = ItemDiscount.CalcPrice(unit_price);
 	}
 	
-	private void addSale(Sale arg) 
+	public void addSale(Sale arg) 
 	{
 		if (arg.getValid()) {ItemSales.add(arg);}
 		

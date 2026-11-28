@@ -13,13 +13,44 @@ import java.util.List;
 public class Main {
 
     
-    private static final String CSV_FILE = "app/items.csv";
+    //previously was "app/items.csv", i just changed so it would run on my pc
+    private static final String CSV_FILE = "backend\\src\\data\\items.csv";
     private static final List<CatalogItem> library =
             new ArrayList<>();
 
     public static void main(String[] args) throws Exception {
 
         //ItemCatalog.init();
+
+        StoreCatalog.init();
+        
+        ItemCatalog.printDisabled();
+        SalesCatalog.printDisabled();
+        
+        BundleCatalog.init();
+        
+        StoreCart.addToCart(6);
+        StoreCart.addToCart(2, 5);
+        StoreCart.addToCart(8, 11);
+        
+        StoreCart.addToCart(BundleCatalog.getBundleCatalog().get(0).BundleCart);
+
+        StoreCart.setStudentDiscount("e2345678");
+        StoreCart.setStaffDiscount();
+        
+        if (StoreCart.getTransaction(860) != null)
+        {
+                StoreCart.getTransaction(860).printReceipt(); 
+        }
+
+
+        //Print invetory of item
+        System.out.println("INVENTORY OF ITEM 6: " + InventoryManager.getInventoryByID(6));
+        
+
+        //Creates Receipt text file, updates inventory
+        StoreCatalog.purchaseCart(860);
+
 
         //library.addAll(ItemCatalog.EnterQuery(Search.getAll()));
         library.addAll(CsvHandler.LoadLibrary(CSV_FILE));

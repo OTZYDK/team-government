@@ -2,7 +2,6 @@ import java.util.ArrayList;
 
 
 
-
 /*
 
 STORE CATALOG
@@ -20,7 +19,6 @@ public final class StoreCatalog {
 
 	//---------VARIABLES
 	private static ArrayList<CartItem> StoreCatalog = new ArrayList<CartItem>(); 
-	private static ArrayList<Receipt> PurchaseLedger = new ArrayList<Receipt>(); 
 	
 	static private Boolean printEnabled = false;
 	
@@ -87,34 +85,54 @@ public final class StoreCatalog {
 
 	
 	//---------SETTERS
-	//--->Accepts Store Cart Item
-	public static void addTransaction(Receipt arg) 
-	{
-		if (arg != null && arg.getValid()) {PurchaseLedger.add(arg);} else {System.out.println("PURCHASE INVALID");}
-	}
+	//--->Accepts Store Receipt and adds it to ledger
+
+	
+	
 	
 	//--->Purchases Current Cart, will not puchase if it is invalid
 	public static String purchaseCart(double payment) 
 	{
-		//Save Message from Purchase
-		String returnval = StoreCart.getTransaction(payment).getPaymentMessage();
 		
-		//Call Purchase
-		StoreCart.purchaseClearCart(payment);
+		if (StoreCart.getTransaction(payment) != null)
+		{
+			//Save Message from Purchase
+			String returnval = StoreCart.getTransaction(payment).getPaymentMessage();
+
+			//Call Purchase
+			InventoryManager.Purchase(payment);
+			
+			return returnval;
+		}
+		else
+		{
+			return "ERROR, INVALID PURCHASE";
+		}
 		
-		return returnval;
+
 	}
+	
+	
 	
 	public static String purchaseCart(String credit) 
 	{
-		//Save Message from Purchase
-		String returnval = StoreCart.getTransaction(credit).getPaymentMessage();
-		
-		//Call Purchase
-		StoreCart.purchaseClearCart(credit);
-		
-		return returnval;
+		if (StoreCart.getTransaction(credit) != null)
+		{
+			//Save Message from Purchase
+			String returnval = StoreCart.getTransaction(credit).getPaymentMessage();
+			
+			//Call Purchase
+			InventoryManager.Purchase(credit);
+			
+			return returnval;
+		}
+		else
+		{
+			return "ERROR, INVALID PURCHASE";
+		}
+
 	}
+	
 	
 	
 	//---------GETTERS
@@ -125,10 +143,10 @@ public final class StoreCatalog {
 	}
 	
 	//---> Get Purchase Ledger
-	public static ArrayList<Receipt> getPurchaseLedger()
-	{
-		return PurchaseLedger;
-	}
+//	public static ArrayList<Receipt> getPurchaseLedger()
+//	{
+//		return InventoryManager.getPurchaseLedger();
+//	}
 	
 	//---> Get Store Item by ID
 	public static CartItem getByID(int ID) 
@@ -160,10 +178,12 @@ public final class StoreCatalog {
 	{
 		util.printReceiptCondensedHead();
 		
-		for (Receipt i : PurchaseLedger)
+		for (String[] i : InventoryManager.getPurchaseLedger())
 		{
 			//i.printReceipt();
-			i.printReceiptCondensed();
+			String line = String.format("%s	%s", i[0],i[1]);
+			
+			System.out.println(line);
 		}
 	}
 	

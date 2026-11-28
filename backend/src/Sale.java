@@ -35,6 +35,8 @@ public class Sale{
 	
 	static private Boolean printEnabled = false;
 	
+
+	
 	//----------CONSTRUCTORS
 	//ARGUMENTS
 	//ID, DESCRIPTION, QUERY, Tax Exempt, Discount Rate, Discount Dollar Amount
@@ -108,6 +110,8 @@ public class Sale{
 		
 	}
 	
+
+	
 	public Sale(ArrayList<String> list_args) 
 	{
 		//Convert Arraylist into Array
@@ -151,6 +155,34 @@ public class Sale{
 		
 	}
 	
+	private Sale(Integer arg) 
+	{
+		if (arg == -1) 
+		{
+			ID = -1;
+			Desc = "Student Discount";
+			Query = "None";
+			SaleDiscount = new Discount("","10.0","");
+		}
+		
+		if (arg == -2)
+		{
+			ID = -2;
+			Desc = "Staff Discount";
+			Query = "None";
+			SaleDiscount = new Discount("","15.0","");
+		}
+
+	}
+	
+	private Sale(String multDesc, Discount dsc)
+	{
+		ID = -3;
+		Desc = multDesc;
+		Query = "None";
+		SaleDiscount = dsc;
+	}
+	
 	//----------SETTERS (PRIVATE)
 	private void setProperties(String id, String desc, String query) 
 	{
@@ -162,6 +194,7 @@ public class Sale{
 		
 		//Check for search validity, set if valid
 		if (util.queryValid(query)) {Query = query;} else {Query = util.defaultQuery(); Valid = false;}
+		
 	}
 	
 	private void setDiscount(String tx, String dscntrte, String dscntdlr) 
@@ -177,6 +210,25 @@ public class Sale{
 	}
 	
 	//----------GETTERS
+	//Employee Discount custom Sale
+	//Student Discount custom Sale
+	public static Sale getStudentDiscount() 
+	{
+		return new Sale(-1);
+	}
+
+	public static Sale getStaffDiscount() 
+	{
+		return new Sale(-2);
+	}
+	
+	public static Sale makeMultiBuy(String multDesc, Discount dsc)
+	{
+		return new Sale(multDesc, dsc);
+	}
+
+
+	
 	//ID
 	public int getID() {return ID;};
 	
@@ -217,7 +269,6 @@ public class Sale{
 	
 	public void printSaleData()
 	{		
-		System.out.printf("\nSALE: %d | %s", ID, Desc);
 		System.out.println("\nQuery: " + Query);
 		System.out.println("Tax Exempt: " + SaleDiscount.TaxExempt );
 		System.out.println("Discount Rate: " + SaleDiscount.DiscountRate );
@@ -225,6 +276,9 @@ public class Sale{
 		//util.printCartList(Members);
 		
 	}
+	
+	
+	
 	
 	//---------SETTERS - TOGGLES
 	public static void printEnabled() {printEnabled = true;}

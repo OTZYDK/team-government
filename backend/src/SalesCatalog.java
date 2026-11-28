@@ -28,38 +28,7 @@ public final class SalesCatalog {
 	
 	static private Boolean printEnabled = false;
 
-	//---------PRINTERS
-	//PRINT LAST RESULT SAVED
-	static void printLastResult() {
-		util.fieldHeader();
-		for (Sale i: LastResult) {i.printSaleData();}
-	}
-	
-	//PRIVATE, PRINTS FROM DATASET, FOR PRINTING QUERY RESULTS
-	private static void printResult(ResultSet rs) 
-	{
-		try {
-        	if (printEnabled) {        	
-            	String ID = rs.getString("ID");
-            	String desc = rs.getString("Description");
-            	String _query = rs.getString("Query");
-            	String tx = rs.getString("TaxExempt");
-            	String dscntrte = rs.getString("DiscountRate");
-            	String dscntdlr = rs.getString("DiscountDollarAmount");
-            	
-            	Sale temp = new Sale(ID,desc,_query,tx,dscntrte,dscntdlr);
-            	if (printEnabled) {temp.printSaleData();}
-        	
-        	}
-		}
-			catch(Exception e) {
-				System.out.println("ERR IN PRINTRESULT");
-			}
-	}
 
-	
-	
-	
 	
 	//---------CREATE DATABASE AND INITIALIZE ITEM CATALOG
 	//Create Database, requires path arguments
@@ -211,15 +180,15 @@ public final class SalesCatalog {
 			}
 			else 
 			{
-				csvRelativePath = "data/sales.csv";
-				dbRelativePath = "data/itemsales.db";
+				csvRelativePath = "backend\\src\\data\\sales.csv";
+				dbRelativePath = "backend\\src\\data\\itemsales.db";
 				LoadCreateDatabase(csvRelativePath, dbRelativePath);
 			}
 		}
 	}
 	
 	
-	//ENTER QUERY
+	//---------ENTER QUERY
 	public static ArrayList<Sale> EnterQuery(String arg_query) {
 		//Create database if it hasnt been done yet
 		if (!dbLocated)
@@ -294,7 +263,6 @@ public final class SalesCatalog {
 
 
 	
-	
 	//---------SETTERS - TOGGLES
 	public static void printEnabled() {printEnabled = true;}
 	public static void printDisabled() {printEnabled = false;}
@@ -318,5 +286,38 @@ public final class SalesCatalog {
 		return buildSales;
 	}
 
+	
+	//---------PRINTERS
+	//PRINT LAST RESULT SAVED
+	static void printLastResult() {
+		util.fieldHeader();
+		for (Sale i: LastResult) {i.printSaleData();}
+	}
+	
+	//PRIVATE, PRINTS FROM DATASET, FOR PRINTING QUERY RESULTS
+	private static void printResult(ResultSet rs) 
+	{
+		try {
+        	if (printEnabled) {        	
+            	String ID = rs.getString("ID");
+            	String desc = rs.getString("Description");
+            	String _query = rs.getString("Query");
+            	String tx = rs.getString("TaxExempt");
+            	String dscntrte = rs.getString("DiscountRate");
+            	String dscntdlr = rs.getString("DiscountDollarAmount");
+            	
+            	Sale temp = new Sale(ID,desc,_query,tx,dscntrte,dscntdlr);
+            	if (printEnabled) {temp.printSaleData();}
+        	
+        	}
+		}
+			catch(Exception e) {
+				System.out.println("ERR IN PRINTRESULT");
+			}
+	}
+
+	
+	
+	
 	
 }

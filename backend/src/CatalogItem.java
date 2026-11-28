@@ -3,7 +3,6 @@ import java.util.ArrayList;
 /*
 ITEM CLASS:
 ID -> Int
-Supply -> Int
 Price -> Double
 Description -> String
 Category -> Category Enumerator
@@ -144,7 +143,7 @@ public class CatalogItem {
 		{System.out.println(ItemTags.get(i));}
 	}
 	
-	
+
 	
 	public void printFields() {
 		System.out.printf(

@@ -1,0 +1,30 @@
+
+2026-11-27 | 06:46:00 PM
+
+ITEMS
+1 Introduction to Javascript: 18.0$
+10 Beginners Guide to Integral Calculus: 459.0$
+	-20.0$
+22 Bic 25 Pack of Mechanical Pencils: 285.0$
+1 TI-84 Calculator: 280.0$
+	-20.0$
+1 White Eraser 4 Pack: 6.0$
+
+DISCOUNTS
+1. All books tax free!
+3. math sale
+	20.0$ Off
+-1. Student Discount
+	10.0% Off Total
+-2. Staff Discount
+	15.0% Off Total
+-3. Dollar off for every 2 packs of pencils
+	1.0$ Off
+
+PRICING
+Tax: 30.0$
+Savings: 489.0$
+Subtotal: 1051.0$
+Total: 599.0$
+CASH: 860.0$
+CHANGE: 261.0$
