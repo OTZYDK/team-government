@@ -41,9 +41,15 @@ public class StoreCart {
 		{System.out.println("ID: " + ID + " is invalid");}
 	}
 	
-	public static void setStaffDiscount()
-	{
-		staffDiscountValid = true;
+	public static boolean setStaffDiscount(String username, String password) {
+
+    if (StaffAuth.authenticate(username, password)) {
+        staffDiscountValid = true;
+        return true;
+    }
+
+    staffDiscountValid = false;
+    return false;
 	}
 	
 	
