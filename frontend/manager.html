@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Manager Dashboard | Dallas College Bookstore</title>
-<link rel="stylesheet" href="css/styles.css">
-
+    <title>Manager Dashboard | Dallas College Bookstore</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
 <header>
@@ -20,9 +19,12 @@
     <a href="index.html">Home</a>
     <a href="cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
     <a href="manager.html">Manager</a>
+    <a href="#course-bundles">Course Bundles</a>
 </nav>
 
 <main>
+
+    <!-- MANAGER DASHBOARD / PRODUCT MANAGEMENT -->
     <section id="manager" class="welcome">
 
         <div class="manager-heading">
@@ -33,9 +35,9 @@
         <div class="manager-form-card">
 
             <div class="form-heading">
-    <h3>Product Details</h3>
-    <p>Enter product information to add, update, or delete an item.</p>
-</div>
+                <h3>Product Details</h3>
+                <p>Enter product information to add, update, or delete an item.</p>
+            </div>
 
             <form id="item-form">
 
@@ -78,6 +80,10 @@
                         <option value="BOOK">Book</option>
                         <option value="DEVICE">Device</option>
                         <option value="TOOL">Tool</option>
+                        <option value="SNACK">Snack</option>
+                        <option value="DRINK">Drink</option>
+                        <option value="STATIONERY">Stationery</option>
+                        <option value="APPAREL">Apparel</option>
                     </select>
                 </div>
 
@@ -115,13 +121,22 @@
         </div>
     </section>
 
+
+    <!-- TAX EXEMPTIONS -->
     <section class="tax-settings-card" aria-labelledby="tax-settings-heading">
+
         <div class="catalog-heading">
             <h2 id="tax-settings-heading">Tax exemptions</h2>
-            <p>Turn an exemption on or off for a category. Individual item settings below take priority.</p>
+            <p>
+                Turn an exemption on or off for a category.
+                Individual item settings below take priority.
+            </p>
         </div>
+
         <div class="category-tax-control">
+
             <label for="tax-category">Category</label>
+
             <select id="tax-category">
                 <option value="BOOK">Books</option>
                 <option value="DEVICE">Devices</option>
@@ -131,23 +146,38 @@
                 <option value="STATIONERY">Stationery</option>
                 <option value="APPAREL">Apparel</option>
             </select>
+
             <label class="tax-toggle category-tax-toggle" for="category-tax-exempt">
                 <input id="category-tax-exempt" type="checkbox">
                 <span class="tax-toggle-track" aria-hidden="true"></span>
                 <span class="tax-toggle-label">Tax-exempt category</span>
             </label>
+
         </div>
-        <p id="tax-exemption-feedback" class="tax-exemption-feedback" role="status" aria-live="polite"></p>
+
+        <p
+            id="tax-exemption-feedback"
+            class="tax-exemption-feedback"
+            role="status"
+            aria-live="polite"
+        ></p>
+
     </section>
 
+
+    <!-- CURRENT INVENTORY -->
     <section class="inventory-levels-section" aria-labelledby="inventory-levels-heading">
+
         <div class="inventory-levels-heading">
+
             <div>
-                <h2 id="inventory-levels-heading">Current inventory</h2>
+                <h2 id="inventory-levels-heading">Current Inventory</h2>
                 <p>View stock for every product and narrow the list by category.</p>
             </div>
+
             <div class="inventory-filter">
                 <label for="inventory-category-filter">Filter by category</label>
+
                 <select id="inventory-category-filter">
                     <option value="">All categories</option>
                     <option value="BOOK">Books</option>
@@ -159,30 +189,241 @@
                     <option value="APPAREL">Apparel</option>
                 </select>
             </div>
+
         </div>
-        <p id="inventory-item-count" class="inventory-item-count" role="status" aria-live="polite">Loading inventory…</p>
+
+        <p
+            id="inventory-item-count"
+            class="inventory-item-count"
+            role="status"
+            aria-live="polite"
+        >
+            Loading inventory…
+        </p>
+
         <div class="inventory-table-wrapper">
+
             <table class="inventory-table">
+
                 <thead>
                     <tr>
                         <th scope="col">Product</th>
-                        <th scope="col">Item code</th>
+                        <th scope="col">Item Code</th>
                         <th scope="col">Category</th>
                         <th scope="col">Available</th>
                     </tr>
                 </thead>
+
                 <tbody id="inventory-table-body">
-                    <tr><td colspan="4">Loading inventory…</td></tr>
+                    <tr>
+                        <td colspan="4">Loading inventory…</td>
+                    </tr>
                 </tbody>
+
             </table>
+
         </div>
+
     </section>
 
+
+    <!-- NEW: COURSE SUPPLY BUNDLE MANAGEMENT -->
+    <section
+        id="course-bundles"
+        class="course-bundle-manager"
+        aria-labelledby="bundle-heading"
+    >
+
+        <div class="bundle-section-heading">
+            <h2 id="bundle-heading">Course Supply Bundles</h2>
+            <p>
+                Create bundles of products for specific courses.
+                Students can purchase the supplies together.
+            </p>
+        </div>
+
+        <!-- CREATE BUNDLE FORM -->
+        <div class="bundle-form-card">
+
+            <div class="bundle-form-heading">
+                <h3>Create a Course Supply Bundle</h3>
+                <p>
+                    Enter the bundle details and select the products
+                    and quantities to include.
+                </p>
+            </div>
+
+            <form id="bundle-form">
+
+                <div class="bundle-form-grid">
+
+                    <div class="bundle-field">
+                        <label for="bundle-name">Bundle Name</label>
+                        <input
+                            type="text"
+                            id="bundle-name"
+                            placeholder="Example: COSC 1436 Starter Bundle"
+                            required
+                        >
+                    </div>
+
+                    <div class="bundle-field">
+                        <label for="bundle-course">Course Number</label>
+                        <input
+                            type="text"
+                            id="bundle-course"
+                            placeholder="Example: COSC 1436"
+                            required
+                        >
+                    </div>
+
+                    <div class="bundle-field">
+                        <label for="bundle-price">Bundle Price ($)</label>
+                        <input
+                            type="number"
+                            id="bundle-price"
+                            placeholder="Enter bundle price"
+                            step="0.01"
+                            min="0"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="bundle-field">
+                    <label for="bundle-description">Bundle Description</label>
+                    <textarea
+                        id="bundle-description"
+                        rows="3"
+                        placeholder="Describe the products and supplies included in this bundle..."
+                    ></textarea>
+                </div>
+
+                <div class="bundle-product-selection">
+
+                    <h4>Products Included in the Bundle</h4>
+
+                    <p class="bundle-help-text">
+                        Select products from the bookstore inventory
+                        and specify the quantity of each product.
+                    </p>
+
+                    <div
+                        id="bundle-products"
+                        class="bundle-products-list"
+                    >
+                        <!-- Product selections will be populated by JavaScript -->
+                    </div>
+
+                    <div class="bundle-empty-message">
+                        <p>
+                            Product selections will appear here when connected
+                            to the bookstore inventory.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="bundle-form-actions">
+
+                    <button type="submit" id="create-bundle">
+                        Create Bundle
+                    </button>
+
+                    <button
+                        type="button"
+                        id="update-bundle"
+                        class="bundle-update-button"
+                    >
+                        Update Bundle
+                    </button>
+
+                    <button
+                        type="button"
+                        id="delete-bundle"
+                        class="bundle-delete-button"
+                    >
+                        Delete Bundle
+                    </button>
+
+                    <button
+                        type="reset"
+                        id="clear-bundle-form"
+                        class="bundle-clear-button"
+                    >
+                        Clear Form
+                    </button>
+
+                </div>
+
+                <p
+                    id="bundle-message"
+                    class="bundle-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- EXISTING BUNDLE LIST -->
+        <div class="existing-bundles-card">
+
+            <div class="existing-bundles-heading">
+                <h3>Existing Course Supply Bundles</h3>
+                <p>View and manage the bundles created for students.</p>
+            </div>
+
+            <div class="bundle-table-wrapper">
+
+                <table class="bundle-table">
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Bundle Name</th>
+                            <th scope="col">Course</th>
+                            <th scope="col">Products</th>
+                            <th scope="col">Bundle Price</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="bundle-table-body">
+                        <tr>
+                            <td colspan="5">
+                                No bundles have been created yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p
+                id="bundle-list-message"
+                class="bundle-list-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCT CATALOG -->
     <section id="books" class="catalog-section">
 
         <div class="catalog-heading">
             <h2>Product Catalog</h2>
-            <p>Browse items and change tax-exempt status for individual products.</p>
+            <p>
+                Browse items and change tax-exempt status
+                for individual products.
+            </p>
         </div>
 
         <div id="store-container" class="products">
@@ -190,12 +431,17 @@
         </div>
 
     </section>
+
 </main>
 
+
+<!-- FOOTER -->
 <footer>
     <p>&copy; 2026 Dallas College Bookstore</p>
 </footer>
 
+
+<!-- EXISTING JAVASCRIPT FILES -->
 <script src="js/pricing.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/app.js"></script>
