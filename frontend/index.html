@@ -11,857 +11,671 @@
 
 <header class="site-header">
     <div class="header-content">
-        <div class="brand">
-            <div class="brand-logo">DC</div>
-            <div>
-                <h1>Dallas College Bookstore</h1>
-                <p>Your campus shopping destination</p>
-            </div>
+        <div>
+            <h1>Dallas College Bookstore</h1>
+            <p>Your one-stop shop for books, supplies, and college merchandise.</p>
         </div>
-
-        <p class="header-tagline">
-            Books, technology, supplies, and college essentials.
-        </p>
     </div>
 </header>
 
-<nav class="main-nav" aria-label="Main navigation">
-    <div class="nav-container">
-        <a href="#home">Home</a>
-        <a href="#products">Products</a>
-        <a href="#supplies">Supplies</a>
-        <a href="#cart">Shopping Cart</a>
-        <a href="#receipt">Receipt</a>
-        <a href="#sales-history">Sales History</a>
-        <a href="#inventory">Inventory</a>
-        <a href="#manager">Manager</a>
-    </div>
+<nav class="main-nav">
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#supplies">Supplies</a>
+    <a href="#bundles">Course Bundles</a>
+    <a href="#cart">Cart</a>
+    <a href="#receipt">Receipt</a>
+    <a href="#sales-history">Sales History</a>
+    <a href="#inventory">Inventory</a>
+    <a href="#manager">Manager</a>
 </nav>
 
-<main class="page-container">
+<main>
 
-    <!-- HOME -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <span class="eyebrow">WELCOME TO DALLAS COLLEGE</span>
+<section id="home" class="welcome-section">
+    <div class="welcome-content">
+        <span class="welcome-label">Welcome to Dallas College</span>
+        <h2>Everything you need for your college journey</h2>
+        <p>
+            Find textbooks, school supplies, technology, and course supply bundles
+            to help you succeed throughout the semester.
+        </p>
+        <a href="#products" class="button-link">Shop Products</a>
+    </div>
+</section>
 
-            <h2>Everything you need<br>for your college journey.</h2>
+<section class="section-card" id="search-section">
+    <h2>Find Products</h2>
 
+    <form id="search-form" class="search-form">
+        <input
+            type="text"
+            id="search-input"
+            placeholder="Search for a product by name..."
+        >
+        <button type="submit">Search</button>
+        <button type="button" id="clear-search" class="secondary-button">
+            Clear
+        </button>
+    </form>
+</section>
+
+<section class="section-card" id="categories">
+    <h2>Shop by Category</h2>
+
+    <div class="category-grid">
+        <a href="#products" class="category-card">Books</a>
+        <a href="#products" class="category-card">Devices</a>
+        <a href="#products" class="category-card">Tools</a>
+        <a href="#products" class="category-card">Stationery</a>
+        <a href="#products" class="category-card">Apparel</a>
+        <a href="#products" class="category-card">Snacks</a>
+        <a href="#products" class="category-card">Drinks</a>
+    </div>
+
+    <form id="category-filter-form" class="filter-form">
+        <label for="category-filter">Filter products:</label>
+
+        <select id="category-filter">
+            <option value="">All Categories</option>
+            <option value="BOOK">Books</option>
+            <option value="DEVICE">Devices</option>
+            <option value="TOOL">Tools</option>
+            <option value="STATIONERY">Stationery</option>
+            <option value="APPAREL">Apparel</option>
+            <option value="SNACK">Snacks</option>
+            <option value="DRINK">Drinks</option>
+        </select>
+    </form>
+</section>
+
+<section id="products" class="section-card">
+    <div class="section-heading">
+        <div>
+            <h2>Bookstore Products</h2>
+            <p>Browse available products and add them to your cart.</p>
+        </div>
+    </div>
+
+    <div id="store-container" class="product-grid">
+        <!-- Products will be loaded by app.js -->
+    </div>
+</section>
+
+<section id="supplies" class="section-card">
+    <h2>School Supplies</h2>
+    <p>Get ready for class with essential school supplies.</p>
+
+    <div class="supply-grid">
+        <div class="supply-card">
+            <h3>Exam Supplies</h3>
+            <p>Items students need for studying and exams.</p>
+        </div>
+
+        <div class="supply-card">
+            <h3>Art Supplies</h3>
+            <p>Creative tools and materials for art classes.</p>
+        </div>
+
+        <div class="supply-card">
+            <h3>Course Supplies</h3>
+            <p>Materials recommended for different courses.</p>
+        </div>
+
+        <div class="supply-card">
+            <h3>Stationery</h3>
+            <p>Notebooks, pens, pencils, and other essentials.</p>
+        </div>
+    </div>
+</section>
+
+<section id="bundles" class="section-card">
+    <div class="section-heading">
+        <div>
+            <h2>Course Supply Bundles</h2>
+            <p>Purchase essential supplies together for your course.</p>
+        </div>
+    </div>
+
+    <div class="bundle-intro">
+        <h3>Everything you need in one bundle</h3>
+        <p>
+            Managers can create course-specific bundles that include required
+            textbooks, supplies, and other products. Students can conveniently
+            purchase the items together.
+        </p>
+    </div>
+
+    <div id="bundle-container" class="bundle-grid">
+        <!-- Bundles will be loaded dynamically by app.js -->
+
+        <div class="bundle-placeholder">
+            <h3>Course bundles will appear here</h3>
             <p>
-                Shop textbooks, technology, school supplies, snacks,
-                drinks, and Dallas College merchandise in one place.
+                Once a manager creates a course supply bundle, students will
+                be able to browse and purchase it here.
             </p>
-
-            <a href="#products" class="primary-link">Explore Products</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- SEARCH -->
-    <section class="section-card" id="product-search">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">SHOP</span>
-                <h2>Find What You Need</h2>
-                <p>Search for products or browse by category.</p>
+<section id="cart" class="section-card">
+    <h2>Shopping Cart</h2>
+
+    <div id="cart-container">
+        <!-- Cart contents will be handled by app.js -->
+    </div>
+
+    <button id="view-cart" type="button">View Cart / Checkout</button>
+
+    <button id="cancel-transaction" type="button" class="danger-button">
+        Cancel Transaction
+    </button>
+
+    <div id="cancel-message" class="message-box"></div>
+
+    <div id="confirm-cancel" class="confirmation-box">
+        <p>Are you sure you want to cancel this transaction?</p>
+        <button type="button" class="danger-button">Yes, Cancel</button>
+        <button type="button" id="keep-shopping" class="secondary-button">
+            Keep Shopping
+        </button>
+    </div>
+</section>
+
+<section id="student-discount" class="section-card discount-section">
+    <h2>Student Discount</h2>
+    <p>Verify your student ID to see if you qualify for a student discount.</p>
+
+    <form id="student-id-form">
+        <label for="student-id-number">Student ID</label>
+
+        <input
+            type="text"
+            id="student-id-number"
+            placeholder="Enter student ID"
+        >
+
+        <button type="submit" id="verify-student-id">
+            Verify Student ID
+        </button>
+    </form>
+
+    <div id="student-discount-message" class="message-box"></div>
+
+    <div id="student-eligibility">
+        <p>Student eligibility: <span id="student-discount-amount"></span></p>
+    </div>
+</section>
+
+<section id="employee-discount" class="section-card discount-section">
+    <h2>Employee Discount</h2>
+    <p>Verify your employee ID to see if you qualify for an employee discount.</p>
+
+    <form id="employee-id-form">
+        <label for="employee-id-number">Employee ID</label>
+
+        <input
+            type="text"
+            id="employee-id-number"
+            placeholder="Enter employee ID"
+        >
+
+        <button type="submit" id="verify-employee-id">
+            Verify Employee ID
+        </button>
+    </form>
+
+    <div id="employee-discount-message" class="message-box"></div>
+
+    <div id="employee-eligibility">
+        <p>Employee eligibility: <span id="employee-discount-amount"></span></p>
+    </div>
+</section>
+
+<section id="receipt" class="section-card">
+    <h2>Student Receipt</h2>
+
+    <div class="receipt-header">
+        <h3>Dallas College Bookstore</h3>
+        <p>Transaction Receipt</p>
+        <p>Receipt Number: <span id="receipt-number"></span></p>
+        <p>Date: <span id="receipt-date"></span></p>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="receipt-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody id="receipt-items">
+                <!-- Receipt items loaded by app.js -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="receipt-totals">
+        <p>Subtotal: <span id="receipt-subtotal">$0.00</span></p>
+        <p>Tax: <span id="receipt-tax">$0.00</span></p>
+        <p>Discount: <span id="receipt-discount">$0.00</span></p>
+        <h3>Total: <span id="receipt-total">$0.00</span></h3>
+    </div>
+
+    <button type="button" onclick="window.print()" class="secondary-button">
+        Print Receipt
+    </button>
+</section>
+
+<section id="sales-history" class="section-card">
+    <h2>Sales History</h2>
+
+    <div class="sales-summary">
+        <div class="summary-card">
+            <h3>Total Sales</h3>
+            <p id="total-sales">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Total Revenue</h3>
+            <p id="total-revenue">$0.00</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody id="sales-history-body">
+                <!-- Sales history loaded by app.js -->
+            </tbody>
+        </table>
+    </div>
+
+    <div id="sales-history-message" class="message-box"></div>
+</section>
+
+<!-- INVENTORY -->
+<section id="inventory" class="section-card">
+    <div class="section-heading">
+        <div>
+            <h2>Inventory Management</h2>
+            <p>Monitor product stock and availability.</p>
+        </div>
+    </div>
+
+    <div class="inventory-summary">
+        <div class="summary-card">
+            <h3>Total Products</h3>
+            <p id="inventory-total-products">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>In Stock</h3>
+            <p id="inventory-in-stock">0</p>
+        </div>
+
+        <div class="summary-card warning-card">
+            <h3>Low Stock</h3>
+            <p id="inventory-low-stock">0</p>
+        </div>
+
+        <div class="summary-card danger-card">
+            <h3>Out of Stock</h3>
+            <p id="inventory-out-of-stock">0</p>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product ID</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventory-table-body">
+                <!-- Inventory loaded by app.js -->
+            </tbody>
+        </table>
+    </div>
+
+    <div id="inventory-message" class="message-box"></div>
+
+    <div class="inventory-note">
+        <strong>Inventory rule:</strong>
+        Inventory should only be deducted after payment is successfully completed.
+        Cancelled transactions and failed payments must not reduce stock.
+    </div>
+</section>
+    
+<section id="manager" class="section-card manager-section">
+    <div class="section-heading">
+        <div>
+            <h2>Manager Dashboard</h2>
+            <p>Manage products, taxes, discounts, and course bundles.</p>
+        </div>
+    </div>
+
+    <div class="manager-card">
+        <h3>Product Management</h3>
+
+        <form id="item-form" class="manager-form">
+
+            <div class="form-grid">
+                <div>
+                    <label for="item-id">Product ID</label>
+                    <input type="text" id="item-id" placeholder="Product ID">
+                </div>
+
+                <div>
+                    <label for="item-price">Price</label>
+                    <input type="number" id="item-price" step="0.01" min="0">
+                </div>
+
+                <div>
+                    <label for="item-category">Category</label>
+                    <select id="item-category">
+                        <option value="">Select Category</option>
+                        <option value="BOOK">Book</option>
+                        <option value="DEVICE">Device</option>
+                        <option value="TOOL">Tool</option>
+                        <option value="SNACK">Snack</option>
+                        <option value="DRINK">Drink</option>
+                        <option value="STATIONERY">Stationery</option>
+                        <option value="APPAREL">Apparel</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="item-tags">Tags</label>
+                    <input type="text" id="item-tags" placeholder="Exam supplies, course supplies">
+                </div>
             </div>
-        </div>
 
-        <form id="search-form" class="search-form">
-            <label for="search-input">Product Search</label>
+            <label for="item-description">Product Description</label>
+            <textarea id="item-description" rows="3"></textarea>
 
-            <div class="search-row">
-                <input
-                    type="search"
-                    id="search-input"
-                    name="search"
-                    placeholder="Search product name..."
-                    aria-label="Search products by name"
-                >
-
-                <button type="submit" class="primary-button">
-                    Search
+            <div class="button-group">
+                <button type="submit">Save Product</button>
+                <button type="button" id="update-item" class="secondary-button">
+                    Update Product
                 </button>
-
-                <button type="reset" id="clear-search"
-                        class="secondary-button">
-                    Clear
+                <button type="button" id="delete-item" class="danger-button">
+                    Delete Product
                 </button>
             </div>
         </form>
-    </section>
+    </div>
 
-    <!-- CATEGORY BROWSING -->
-    <section class="section-card" id="browse-categories">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">CATEGORIES</span>
-                <h2>Browse by Category</h2>
-                <p>Choose a category to explore available products.</p>
+    <div class="manager-card">
+        <h3>Tax Management</h3>
+
+        <form id="tax-settings-form" class="manager-form">
+            <div class="form-grid">
+                <div>
+                    <label for="tax-item-id">Product ID</label>
+                    <input type="text" id="tax-item-id">
+                </div>
+
+                <div>
+                    <label for="tax-rate">Tax Rate (%)</label>
+                    <input type="number" id="tax-rate" step="0.01" min="0">
+                </div>
             </div>
-        </div>
 
-        <div class="category-grid">
-            <a href="#products" class="category-card">
-                <span class="category-icon">📚</span>
-                <span>Books</span>
-            </a>
+            <label class="checkbox-label">
+                <input type="checkbox" id="item-tax-exempt">
+                This product is tax exempt
+            </label>
 
-            <a href="#products" class="category-card">
-                <span class="category-icon">💻</span>
-                <span>Devices</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">🧰</span>
-                <span>Tools</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">🍿</span>
-                <span>Snacks</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">🥤</span>
-                <span>Drinks</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">✏️</span>
-                <span>Stationery</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">👕</span>
-                <span>Apparel</span>
-            </a>
-
-            <a href="#products" class="category-card">
-                <span class="category-icon">🛍️</span>
-                <span>Other</span>
-            </a>
-        </div>
-
-        <form id="category-filter-form" class="category-filter-form">
-            <label for="category-filter">Filter Products</label>
-
-            <div class="filter-row">
-                <select id="category-filter" name="category">
-                    <option value="">All Categories</option>
-                    <option value="BOOK">Books</option>
-                    <option value="DEVICE">Devices</option>
-                    <option value="TOOL">Tools</option>
-                    <option value="SNACK">Snacks</option>
-                    <option value="DRINK">Drinks</option>
-                    <option value="STATIONERY">Stationery</option>
-                    <option value="APPAREL">Apparel</option>
-                    <option value="ERROR">Other</option>
-                </select>
-
-                <button type="submit" class="primary-button">
-                    Apply Filter
-                </button>
-            </div>
+            <button type="submit">Save Product Tax Settings</button>
         </form>
-    </section>
 
-    <!-- PRODUCTS -->
-    <section id="products" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">STORE</span>
-                <h2>Available Products</h2>
-                <p>Explore products available at the bookstore.</p>
-            </div>
-        </div>
+        <hr>
 
-        <div id="store-container" class="products">
-            <p class="loading-message">Loading bookstore products...</p>
-        </div>
-    </section>
+        <h4>Category Tax Settings</h4>
 
-    <!-- SUPPLIES -->
-    <section id="supplies" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">STUDENT ESSENTIALS</span>
-                <h2>School Supplies</h2>
-                <p>
-                    Get ready for class with notebooks, pens, pencils,
-                    calculators, backpacks, and other learning essentials.
-                </p>
-            </div>
-        </div>
-    </section>
+        <form id="category-tax-form" class="manager-form">
+            <label for="tax-category">Category</label>
 
-    <!-- CART AND CHECKOUT -->
-    <section id="cart" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">CHECKOUT</span>
-                <h2>Shopping Cart</h2>
-                <p>Review your selections before completing your purchase.</p>
-            </div>
-        </div>
+            <select id="tax-category">
+                <option value="">Select Category</option>
+                <option value="BOOK">Books</option>
+                <option value="DEVICE">Devices</option>
+                <option value="TOOL">Tools</option>
+                <option value="SNACK">Snacks</option>
+                <option value="DRINK">Drinks</option>
+                <option value="STATIONERY">Stationery</option>
+                <option value="APPAREL">Apparel</option>
+            </select>
 
-        <div class="cart-content">
-            <p>Your shopping cart items will appear here.</p>
-        </div>
+            <label class="checkbox-label">
+                <input type="checkbox" id="category-tax-exempt">
+                This category is tax exempt
+            </label>
 
-        <div class="cart-actions">
-            <button type="button" id="view-cart" class="primary-button">
-                View Cart
-            </button>
+            <button type="submit">Save Category Tax Settings</button>
+        </form>
+    </div>
 
-            <button type="button" id="cancel-transaction"
-                    class="danger-button">
-                Cancel Transaction
-            </button>
-        </div>
+    <div class="manager-card">
+        <h3>Discount Management</h3>
 
-        <details class="cancel-confirmation">
-            <summary>Cancel Entire Transaction</summary>
-
-            <div class="confirmation-content">
-                <h3>Are you sure you want to cancel?</h3>
-
-                <p>
-                    Canceling will remove all items from your cart
-                    after confirmation.
-                </p>
-
-                <div class="button-group">
-                    <button type="button" id="confirm-cancel"
-                            class="danger-button">
-                        Yes, Cancel Transaction
-                    </button>
-
-                    <button type="button" id="keep-shopping"
-                            class="secondary-button">
-                        Keep Shopping
-                    </button>
-                </div>
-            </div>
-        </details>
-
-        <p id="cancel-message" class="form-message" aria-live="polite"></p>
-
-        <!-- DISCOUNTS -->
-        <div class="discount-area">
-            <h3>Discount Verification</h3>
-
-            <p>
-                Verify your student or employee eligibility
-                to receive an applicable discount.
-            </p>
-
-            <div class="discount-grid">
-
-                <!-- Student Discount -->
-                <div id="student-discount" class="discount-card">
-                    <h4>Student Discount</h4>
-
-                    <p>Enter or scan your Dallas College student ID.</p>
-
-                    <form id="student-id-form">
-                        <label for="student-id-number">
-                            Student ID Number
-                        </label>
-
-                        <input
-                            type="text"
-                            id="student-id-number"
-                            name="studentId"
-                            placeholder="Enter or scan student ID"
-                            autocomplete="off"
-                            required
-                        >
-
-                        <button type="submit" id="verify-student-id"
-                                class="primary-button">
-                            Verify Student ID
-                        </button>
-                    </form>
-
-                    <p id="student-discount-message"
-                       class="form-message" aria-live="polite"></p>
-
-                    <div class="discount-result">
-                        <p>
-                            <strong>Eligibility:</strong>
-                            <span id="student-eligibility">
-                                Not verified
-                            </span>
-                        </p>
-
-                        <p>
-                            <strong>Discount:</strong>
-                            <span id="student-discount-amount">$0.00</span>
-                        </p>
-                    </div>
+        <form id="discount-form" class="manager-form">
+            <div class="form-grid">
+                <div>
+                    <label for="discount-name">Discount Name</label>
+                    <input type="text" id="discount-name">
                 </div>
 
-                <!-- Employee Discount -->
-                <div id="employee-discount" class="discount-card">
-                    <h4>Employee Discount</h4>
-
-                    <p>Enter or scan your employee ID.</p>
-
-                    <form id="employee-id-form">
-                        <label for="employee-id-number">
-                            Employee ID Number
-                        </label>
-
-                        <input
-                            type="text"
-                            id="employee-id-number"
-                            name="employeeId"
-                            placeholder="Enter or scan employee ID"
-                            autocomplete="off"
-                            required
-                        >
-
-                        <button type="submit" id="verify-employee-id"
-                                class="primary-button">
-                            Verify Employee ID
-                        </button>
-                    </form>
-
-                    <p id="employee-discount-message"
-                       class="form-message" aria-live="polite"></p>
-
-                    <div class="discount-result">
-                        <p>
-                            <strong>Eligibility:</strong>
-                            <span id="employee-eligibility">
-                                Not verified
-                            </span>
-                        </p>
-
-                        <p>
-                            <strong>Discount:</strong>
-                            <span id="employee-discount-amount">$0.00</span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- RECEIPT -->
-    <section id="receipt" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">PURCHASE SUMMARY</span>
-                <h2>Itemized Receipt</h2>
-                <p>Review the details of your completed purchase.</p>
-            </div>
-        </div>
-
-        <div class="receipt-header">
-            <h3>Dallas College Bookstore</h3>
-
-            <p>
-                <strong>Receipt Number:</strong>
-                <span id="receipt-number">Generated at checkout</span>
-            </p>
-
-            <p><strong>Customer:</strong> Student</p>
-
-            <p>
-                <strong>Date:</strong>
-                <span id="receipt-date">Generated at checkout</span>
-            </p>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="data-table receipt-table">
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Quantity</th>
-                        <th>Unit Price</th>
-                        <th>Tax</th>
-                        <th>Discount</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-
-                <tbody id="receipt-items">
-                    <tr>
-                        <td colspan="6">
-                            Purchased items will appear here.
-                        </td>
-                    </tr>
-                </tbody>
-
-                <tfoot>
-                    <tr>
-                        <td colspan="5">Subtotal</td>
-                        <td id="receipt-subtotal">—</td>
-                    </tr>
-
-                    <tr>
-                        <td colspan="5">Tax</td>
-                        <td id="receipt-tax">—</td>
-                    </tr>
-
-                    <tr>
-                        <td colspan="5">Discount</td>
-                        <td id="receipt-discount">—</td>
-                    </tr>
-
-                    <tr class="total-row">
-                        <td colspan="5">Total</td>
-                        <td id="receipt-total">—</td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-
-        <div class="receipt-footer">
-            <p>Thank you for shopping at Dallas College Bookstore!</p>
-
-            <button type="button" class="secondary-button print-button"
-                    onclick="window.print()">
-                Print Receipt
-            </button>
-        </div>
-    </section>
-
-    <!-- SALES HISTORY -->
-    <section id="sales-history" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">RECORDS</span>
-                <h2>Completed Sales History</h2>
-                <p>View records of successfully completed transactions.</p>
-            </div>
-        </div>
-
-        <div class="summary-grid">
-            <div class="summary-card">
-                <span>Total Completed Sales</span>
-                <strong id="total-sales">0</strong>
-            </div>
-
-            <div class="summary-card">
-                <span>Total Revenue</span>
-                <strong id="total-revenue">$0.00</strong>
-            </div>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="data-table">
-                <thead>
-                    <tr>
-                        <th>Transaction ID</th>
-                        <th>Date and Time</th>
-                        <th>Items</th>
-                        <th>Subtotal</th>
-                        <th>Tax</th>
-                        <th>Discount</th>
-                        <th>Total Paid</th>
-                        <th>Payment Method</th>
-                    </tr>
-                </thead>
-
-                <tbody id="sales-history-body">
-                    <tr>
-                        <td colspan="8">
-                            No completed sales records available.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p id="sales-history-message" class="form-message"
-           aria-live="polite"></p>
-    </section>
-
-    <!-- INVENTORY MANAGEMENT -->
-    <section id="inventory" class="section-card">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">STOCK CONTROL</span>
-                <h2>Inventory Management</h2>
-                <p>
-                    Monitor available products and stock levels.
-                    Inventory should update after successful payment.
-                </p>
-            </div>
-        </div>
-
-        <div class="inventory-summary">
-            <div class="inventory-card">
-                <span>Total Products</span>
-                <strong id="inventory-total-products">0</strong>
-            </div>
-
-            <div class="inventory-card in-stock-card">
-                <span>In Stock</span>
-                <strong id="inventory-in-stock">0</strong>
-            </div>
-
-            <div class="inventory-card low-stock-card">
-                <span>Low Stock</span>
-                <strong id="inventory-low-stock">0</strong>
-            </div>
-
-            <div class="inventory-card out-stock-card">
-                <span>Out of Stock</span>
-                <strong id="inventory-out-of-stock">0</strong>
-            </div>
-        </div>
-
-        <div class="table-wrapper">
-            <table class="data-table inventory-table">
-                <thead>
-                    <tr>
-                        <th>Product ID</th>
-                        <th>Product Name</th>
-                        <th>Category</th>
-                        <th>Quantity Available</th>
-                        <th>Inventory Status</th>
-                    </tr>
-                </thead>
-
-                <tbody id="inventory-table-body">
-                    <tr>
-                        <td colspan="5">
-                            Inventory information will appear here.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <p id="inventory-message" class="form-message"
-           aria-live="polite"></p>
-
-        <div class="inventory-note">
-            <strong>Inventory Rule</strong>
-            <p>
-                Stock must only be deducted after successful payment.
-                Scanning, adding to the cart, failed payments, and
-                cancelled transactions must not decrease inventory.
-            </p>
-        </div>
-    </section>
-
-    <!-- MANAGER DASHBOARD -->
-    <section id="manager" class="section-card manager-section">
-        <div class="section-heading">
-            <div>
-                <span class="eyebrow">ADMINISTRATION</span>
-                <h2>Manager Dashboard</h2>
-                <p>Manage bookstore products, taxes, and discounts.</p>
-            </div>
-        </div>
-
-        <!-- PRODUCT CATALOG FORM -->
-        <div class="manager-panel">
-            <h3>Product Catalog Management</h3>
-            <p>Add, update, or delete products from the catalog.</p>
-
-            <form id="item-form" class="manager-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="item-id">Item ID</label>
-                        <input type="number" id="item-id"
-                               placeholder="Item ID" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="item-price">Price ($)</label>
-                        <input type="number" id="item-price"
-                               min="0" step="0.01"
-                               placeholder="0.00" required>
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="item-description">Description</label>
-                        <input type="text" id="item-description"
-                               placeholder="Product description" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="item-category">Category</label>
-                        <select id="item-category" required>
-                            <option value="">Select Category</option>
-                            <option value="BOOK">Book</option>
-                            <option value="DEVICE">Device</option>
-                            <option value="TOOL">Tool</option>
-                            <option value="SNACK">Snack</option>
-                            <option value="DRINK">Drink</option>
-                            <option value="STATIONERY">Stationery</option>
-                            <option value="APPAREL">Apparel</option>
-                            <option value="ERROR">Other</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="item-tags">Tags</label>
-                        <input type="text" id="item-tags"
-                               placeholder="Example: exam supplies">
-                    </div>
+                <div>
+                    <label for="discount-type">Discount Type</label>
+                    <select id="discount-type">
+                        <option value="PERCENT">Percentage Off</option>
+                        <option value="DOLLAR">Dollar Amount Off</option>
+                    </select>
                 </div>
 
-                <div class="button-group">
-                    <button type="submit" class="primary-button">
-                        Add Item
-                    </button>
-
-                    <button type="button" id="update-item"
-                            class="secondary-button">
-                        Update Item
-                    </button>
-
-                    <button type="button" id="delete-item"
-                            class="danger-button">
-                        Delete Item
-                    </button>
-                </div>
-            </form>
-        </div>
-
-        <!-- TAX MANAGEMENT -->
-        <div class="manager-panel">
-            <h3>Product Tax Settings</h3>
-            <p>Manage tax rates and tax-exempt products or categories.</p>
-
-            <form id="tax-settings-form" class="manager-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="tax-item-id">Product ID</label>
-                        <input type="number" id="tax-item-id"
-                               name="itemId" placeholder="Product ID">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="tax-rate">Tax Rate (%)</label>
-                        <input type="number" id="tax-rate"
-                               name="taxRate" min="0" max="100"
-                               step="0.001" placeholder="Tax rate">
-                    </div>
+                <div>
+                    <label for="discount-value">Discount Value</label>
+                    <input type="number" id="discount-value" min="0" step="0.01">
                 </div>
 
+                <div>
+                    <label for="discount-start">Start Date</label>
+                    <input type="date" id="discount-start">
+                </div>
+
+                <div>
+                    <label for="discount-end">End Date</label>
+                    <input type="date" id="discount-end">
+                </div>
+            </div>
+
+            <h4>Apply Discount to Categories</h4>
+
+            <div class="checkbox-grid">
                 <label class="checkbox-label">
-                    <input type="checkbox" id="item-tax-exempt"
-                           name="taxExempt">
-                    <span>Mark this product as tax exempt</span>
+                    <input type="checkbox" name="discountCategories" value="BOOK">
+                    Books
                 </label>
 
-                <button type="submit" class="primary-button">
-                    Save Product Tax Settings
-                </button>
-            </form>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="DEVICE">
+                    Devices
+                </label>
 
-            <div class="sub-panel">
-                <h4>Category Tax Settings</h4>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="TOOL">
+                    Tools
+                </label>
 
-                <form id="category-tax-form" class="manager-form">
-                    <div class="form-group">
-                        <label for="tax-category">Category</label>
-                        <select id="tax-category" name="category">
-                            <option value="">Select Category</option>
-                            <option value="BOOK">Book</option>
-                            <option value="DEVICE">Device</option>
-                            <option value="TOOL">Tool</option>
-                            <option value="SNACK">Snack</option>
-                            <option value="DRINK">Drink</option>
-                            <option value="STATIONERY">Stationery</option>
-                            <option value="APPAREL">Apparel</option>
-                            <option value="ERROR">Other</option>
-                        </select>
-                    </div>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="SNACK">
+                    Snacks
+                </label>
 
-                    <label class="checkbox-label">
-                        <input type="checkbox" id="category-tax-exempt"
-                               name="taxExempt">
-                        <span>Mark this category as tax exempt</span>
-                    </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="DRINK">
+                    Drinks
+                </label>
 
-                    <button type="submit" class="primary-button">
-                        Save Category Tax Settings
-                    </button>
-                </form>
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="STATIONERY">
+                    Stationery
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="discountCategories" value="APPAREL">
+                    Apparel
+                </label>
             </div>
 
-            <p class="form-note">
-                Tax settings must follow applicable sales-tax rules.
-                Confirm all rates and exemptions before checkout.
-            </p>
-        </div>
+            <button type="submit">Create Discount</button>
+        </form>
+    </div>
 
-        <!-- DISCOUNT MANAGEMENT -->
-        <div class="manager-panel">
-            <h3>Discount Management</h3>
-            <p>Create discounts and select qualifying categories.</p>
+    <div id="bundle-management" class="manager-card bundle-manager-card">
+        <h3>Create Course Supply Bundle</h3>
 
-            <form id="discount-form" class="manager-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="discount-name">Discount Name</label>
-                        <input type="text" id="discount-name"
-                               name="discountName"
-                               placeholder="Example: Back to School Sale"
-                               required>
-                    </div>
+        <p>
+            Create a package of products students need for a specific course.
+        </p>
 
-                    <div class="form-group">
-                        <label for="discount-type">Discount Type</label>
-                        <select id="discount-type" name="discountType" required>
-                            <option value="">Choose Discount Type</option>
-                            <option value="PERCENT">Percentage Off</option>
-                            <option value="DOLLAR">Dollar Amount Off</option>
-                        </select>
-                    </div>
+        <form id="bundle-form" class="manager-form">
 
-                    <div class="form-group">
-                        <label for="discount-value">Discount Value</label>
-                        <input type="number" id="discount-value"
-                               name="discountValue" min="0"
-                               step="0.01" placeholder="Discount value"
-                               required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="discount-start">Start Date</label>
-                        <input type="date" id="discount-start"
-                               name="startDate">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="discount-end">End Date</label>
-                        <input type="date" id="discount-end"
-                               name="endDate">
-                    </div>
+            <div class="form-grid">
+                <div>
+                    <label for="bundle-name">Bundle Name</label>
+                    <input
+                        type="text"
+                        id="bundle-name"
+                        placeholder="Example: COSC 1436 Starter Bundle"
+                        required
+                    >
                 </div>
 
-                <fieldset class="category-checkboxes">
-                    <legend>Qualifying Categories</legend>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="BOOK">
-                        <span>Books</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="DEVICE">
-                        <span>Devices</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="TOOL">
-                        <span>Tools</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="SNACK">
-                        <span>Snacks</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="DRINK">
-                        <span>Drinks</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="STATIONERY">
-                        <span>Stationery</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="APPAREL">
-                        <span>Apparel</span>
-                    </label>
-
-                    <label class="checkbox-label">
-                        <input type="checkbox" name="discountCategories"
-                               value="ERROR">
-                        <span>Other</span>
-                    </label>
-                </fieldset>
-
-                <button type="submit" class="primary-button">
-                    Create Discount
-                </button>
-            </form>
-        </div>
-
-        <!-- ADDITIONAL LEGACY FORM KEPT FOR APP.JS COMPATIBILITY -->
-        <div class="manager-panel compatibility-panel">
-            <h3>Product Entry</h3>
-            <p>
-                This additional form is retained for compatibility
-                with existing JavaScript connections.
-            </p>
-
-            <form id="addItemForm" class="manager-form">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="product-id">Product ID</label>
-                        <input type="number" id="product-id" name="id"
-                               placeholder="Product ID">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-price">Price ($)</label>
-                        <input type="number" id="product-price" name="price"
-                               min="0" step="0.01" placeholder="0.00">
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="product-description">Description</label>
-                        <input type="text" id="product-description"
-                               name="description"
-                               placeholder="Product description">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-category">Category</label>
-                        <input type="text" id="product-category"
-                               name="category" placeholder="BOOK">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="product-tags">Tags</label>
-                        <input type="text" id="product-tags"
-                               name="tags" placeholder="Product tags">
-                    </div>
+                <div>
+                    <label for="bundle-course">Course Number</label>
+                    <input
+                        type="text"
+                        id="bundle-course"
+                        placeholder="Example: COSC 1436"
+                        required
+                    >
                 </div>
 
-                <button type="submit" class="primary-button">
-                    Add Product
-                </button>
-            </form>
+                <div>
+                    <label for="bundle-price">Bundle Price ($)</label>
+                    <input
+                        type="number"
+                        id="bundle-price"
+                        step="0.01"
+                        min="0"
+                        placeholder="Enter bundle price"
+                        required
+                    >
+                </div>
+            </div>
 
-            <div id="form-message" class="form-message"
-                 aria-live="polite"></div>
+            <label for="bundle-description">Bundle Description</label>
+            <textarea
+                id="bundle-description"
+                rows="3"
+                placeholder="Describe the course bundle..."
+            ></textarea>
+
+            <h4>Bundle Products</h4>
+
+            <p class="form-help">
+                Select the products to include in the bundle and specify
+                the quantity for each product.
+            </p>
+
+            <div id="bundle-products" class="bundle-products-list">
+                <!-- Product choices will be loaded from inventory by app.js -->
+            </div>
+
+            <div class="bundle-product-placeholder">
+                <p>
+                    Product selection will be populated from the bookstore's
+                    inventory when JavaScript is connected.
+                </p>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" id="create-bundle">
+                    Create Bundle
+                </button>
+
+                <button type="button" id="update-bundle" class="secondary-button">
+                    Update Bundle
+                </button>
+
+                <button type="button" id="delete-bundle" class="danger-button">
+                    Delete Bundle
+                </button>
+
+                <button type="reset" class="secondary-button">
+                    Clear Form
+                </button>
+            </div>
+
+            <div id="bundle-message" class="message-box"></div>
+        </form>
+    </div>
+
+    <div class="manager-card">
+        <h3>Existing Course Supply Bundles</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bundle Name</th>
+                        <th>Course</th>
+                        <th>Products</th>
+                        <th>Bundle Price</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="bundle-table-body">
+                    <!-- Saved bundles loaded by app.js -->
+                </tbody>
+            </table>
         </div>
-    </section>
+
+        <div id="bundle-list-message" class="message-box"></div>
+    </div>
+
+</section>
 
 </main>
 
 <footer class="site-footer">
-    <div class="footer-content">
-        <h2>Dallas College Bookstore</h2>
-        <p>Supporting students throughout their college journey.</p>
-        <p>&copy; 2026 Dallas College Bookstore</p>
-    </div>
+    <p>&copy; 2026 Dallas College Bookstore</p>
+    <p>Supporting students throughout their college journey.</p>
 </footer>
 
 <script src="js/app.js"></script>
 
 </body>
 </html>
-
